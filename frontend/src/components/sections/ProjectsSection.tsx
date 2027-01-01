@@ -1,78 +1,92 @@
-import { ArrowUpRight, FolderGit2 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { portfolioData } from '@/data/portfolio';
 
 export function ProjectsSection() {
-  return (
-    <section id="projects" className="border-t border-zinc-800/60 py-20 sm:py-24">
-      <div className="mx-auto max-w-5xl px-6">
-        <FadeIn>
-          <SectionHeading
-            eyebrow="Projects"
-            title="Selected work"
-            description="Starter highlights you can customize directly inside src/data/portfolio.ts."
-          />
-        </FadeIn>
+  const featured = portfolioData.projects.slice(0, 2);
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {portfolioData.projects.map((project, index) => (
+  return (
+    <section
+      id="projects"
+      className="relative z-20 border-t border-zinc-900/10 bg-white py-24 sm:py-28"
+    >
+      <div className="mx-auto max-w-6xl px-6 sm:px-10">
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <FadeIn>
+            <SectionHeading
+              eyebrow="Portfolio / Selected Work"
+              title="Featured Projects"
+              description="Explore shipped storefronts, AI workspaces, and full-stack platforms."
+            />
+          </FadeIn>
+
+          <Link
+            href="/projects"
+            className="mb-10 inline-flex shrink-0 items-center gap-2 rounded-full bg-[#6370f1] px-5 py-3 text-xs font-bold text-white shadow-[0_10px_24px_rgba(99,112,241,0.3)] transition-all hover:-translate-y-0.5 hover:bg-[#5360e6]"
+          >
+            View All Projects
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="grid gap-7 md:grid-cols-2">
+          {featured.map((project, index) => (
             <FadeIn
               key={project.title}
               delay={index * 0.08}
-              className="group flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 transition-all hover:border-zinc-700 hover:bg-zinc-900/70"
+              className="group flex flex-col overflow-hidden rounded-[1.75rem] border border-zinc-900/8 bg-[#f6f5f3]/60 transition-all hover:-translate-y-1 hover:bg-white hover:shadow-[0_16px_42px_rgba(99,112,241,0.09)]"
             >
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950 text-sky-400">
-                    <FolderGit2 className="h-5 w-5" />
-                  </div>
-                  {project.featured ? (
-                    <span className="rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 font-mono text-[11px] text-sky-300">
-                      Featured
-                    </span>
-                  ) : null}
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-100">
+                {project.image ? (
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                ) : null}
+                <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+                  <span className="rounded-full bg-zinc-950/75 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-white backdrop-blur-md">
+                    {project.categoryLabel}
+                  </span>
+                  <span className="rounded-full bg-[#6370f1] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-white">
+                    {project.metricBadge}
+                  </span>
                 </div>
-
-                <h3 className="mt-5 text-lg font-semibold text-zinc-100">{project.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{project.description}</p>
               </div>
 
-              <div className="mt-6">
-                <ul className="flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="rounded-md bg-zinc-950 px-2 py-0.5 font-mono text-[11px] text-zinc-400 ring-1 ring-inset ring-zinc-800"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
+              <div className="flex flex-1 flex-col justify-between p-7">
+                <div>
+                  <h3 className="text-xl font-extrabold tracking-tight text-zinc-950 transition-colors group-hover:text-[#5b68f1]">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-600">
+                    {project.description}
+                  </p>
+                </div>
 
-                <div className="mt-5 flex items-center gap-4 border-t border-zinc-800/80 pt-4 text-xs font-medium">
-                  {project.repoUrl ? (
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-zinc-300 transition-colors hover:text-sky-400"
-                    >
-                      Source
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  ) : null}
-                  {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-zinc-300 transition-colors hover:text-sky-400"
-                    >
-                      Live demo
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  ) : null}
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-900/10 pt-4">
+                  <ul className="flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        className="rounded-md border border-zinc-200 bg-white px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-zinc-600"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href="/projects"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#5b68f1] transition-colors hover:text-[#4955dc]"
+                  >
+                    Case Study
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               </div>
             </FadeIn>

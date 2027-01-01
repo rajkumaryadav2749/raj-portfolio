@@ -1,14 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --foreground: #f4f4f5;
+  --background: #f6f5f3;
+  --foreground: #0c0c0e;
+  --accent: #6370f1;
+  --muted: #52525b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-plus-jakarta-sans);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -19,11 +22,55 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  background-image: radial-gradient(rgba(161, 161, 170, 0.08) 1px, transparent 1px);
-  background-size: 28px 28px;
+  overflow-x: hidden;
+}
+
+.studio-backdrop {
+  background:
+    radial-gradient(60rem 40rem at 8% 58%, rgba(254, 243, 214, 0.55), transparent 65%),
+    radial-gradient(48rem 36rem at 88% 22%, rgba(224, 228, 255, 0.38), transparent 65%),
+    #f6f5f3;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 ::selection {
-  background-color: rgba(56, 189, 248, 0.25);
-  color: #f4f4f5;
+  background-color: rgba(99, 112, 241, 0.2);
+  color: #0c0c0e;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  #resume-paper {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
 }
