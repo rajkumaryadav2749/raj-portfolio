@@ -153,38 +153,38 @@ export function ResumeViewer() {
             </div>
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-2.5">
+          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#6370f1] px-4 py-2.5 text-xs font-bold text-white shadow-[0_8px_20px_rgba(99,112,241,0.3)] transition-all hover:bg-[#5360e6]"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#6370f1] px-4 py-2.5 text-xs font-bold text-white shadow-[0_8px_20px_rgba(99,112,241,0.3)] transition-all hover:bg-[#5360e6]"
             >
-              <Download className="h-3.5 w-3.5" />
+              <Download className="h-3.5 w-3.5 shrink-0" />
               Download PDF
             </button>
 
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 transition-colors hover:border-zinc-400"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 transition-colors hover:border-zinc-400"
             >
-              <Printer className="h-3.5 w-3.5 text-zinc-500" />
-              Print / Save PDF
+              <Printer className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
+              Print / Save
             </button>
 
             <button
               type="button"
               onClick={handleCopyText}
-              className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 transition-colors hover:border-zinc-400"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 transition-colors hover:border-zinc-400"
             >
               {copied ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-emerald-600" />
+                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
                   Copied!
                 </>
               ) : (
                 <>
-                  <Copy className="h-3.5 w-3.5 text-zinc-500" />
+                  <Copy className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
                   Copy Text
                 </>
               )}
@@ -192,9 +192,9 @@ export function ResumeViewer() {
 
             <a
               href="#resume-utility"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#6370f1]/25 bg-[#6370f1]/6 px-4 py-2.5 text-xs font-semibold text-[#5b68f1] transition-colors hover:bg-[#6370f1]/12"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#6370f1]/25 bg-[#6370f1]/6 px-4 py-2.5 text-xs font-semibold text-[#5b68f1] transition-colors hover:bg-[#6370f1]/12"
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
               Template Guide
             </a>
           </div>
@@ -202,7 +202,7 @@ export function ResumeViewer() {
 
         {/* Template Switcher + ATS Indicator */}
         <div className="no-print mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-zinc-200 bg-white p-1 shadow-[0_2px_10px_rgba(15,15,20,0.03)]">
+          <div className="flex w-full items-center gap-1 overflow-x-auto rounded-xl border border-zinc-200 bg-white p-1 shadow-[0_2px_10px_rgba(15,15,20,0.03)] sm:inline-flex sm:w-auto sm:overflow-visible">
             {TEMPLATES.map((item) => {
               const isActive = template === item.id;
               return (
@@ -211,7 +211,7 @@ export function ResumeViewer() {
                   type="button"
                   onClick={() => setTemplate(item.id)}
                   className={cn(
-                    'rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all',
+                    'shrink-0 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all',
                     isActive
                       ? 'bg-[#6370f1] text-white shadow-[0_4px_12px_rgba(99,112,241,0.3)]'
                       : 'text-zinc-600 hover:text-zinc-950'
@@ -237,7 +237,7 @@ export function ResumeViewer() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
           className={cn(
-            'mx-auto mt-6 rounded-2xl border border-zinc-200/80 bg-white p-7 shadow-[0_18px_50px_rgba(15,15,20,0.06)] sm:p-12 lg:p-14',
+            'mx-auto mt-6 overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-[0_18px_50px_rgba(15,15,20,0.06)] break-words sm:p-10 lg:p-14',
             template === 'classic' && 'font-serif text-zinc-900',
             template === 'modern' && 'border-l-4 border-l-[#6370f1] font-sans text-zinc-900',
             template === 'executive' && 'font-sans tracking-[0.005em] text-zinc-800'

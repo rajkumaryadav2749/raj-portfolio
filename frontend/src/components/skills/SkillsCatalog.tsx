@@ -91,7 +91,7 @@ export function SkillsCatalog() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-[2rem] border border-zinc-900/6 bg-gradient-to-br from-white via-[#f7f7ff] to-[#f4f3ff] p-8 shadow-[0_14px_45px_rgba(99,112,241,0.06)] sm:p-12 lg:p-14"
+          className="relative overflow-hidden rounded-[1.5rem] border border-zinc-900/6 bg-gradient-to-br from-white via-[#f7f7ff] to-[#f4f3ff] p-6 shadow-[0_14px_45px_rgba(99,112,241,0.06)] sm:rounded-[2rem] sm:p-10 lg:p-14"
         >
           {/* Architectural grid */}
           <div
@@ -136,16 +136,16 @@ export function SkillsCatalog() {
             </div>
 
             {/* Right vertical stack of 3 floating stat cards */}
-            <div className="flex flex-row flex-wrap gap-3 lg:flex-col lg:items-end">
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3 lg:flex lg:flex-col lg:items-end">
               {portfolioData.skillStats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="min-w-[152px] rounded-2xl border border-zinc-900/6 bg-white/90 px-5 py-3.5 text-right shadow-[0_10px_28px_rgba(15,15,20,0.05)] backdrop-blur-sm"
+                  className="rounded-2xl border border-zinc-900/6 bg-white/90 px-3 py-3 text-center shadow-[0_10px_28px_rgba(15,15,20,0.05)] backdrop-blur-sm sm:px-5 sm:py-3.5 lg:min-w-[156px] lg:text-right"
                 >
-                  <p className="text-xl font-black tracking-tight text-[#5b68f1] sm:text-2xl">
+                  <p className="text-lg font-black tracking-tight text-[#5b68f1] sm:text-2xl">
                     {stat.value}
                   </p>
-                  <p className="mt-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-zinc-500">
+                  <p className="mt-0.5 font-mono text-[8px] font-medium uppercase tracking-[0.1em] text-zinc-500 sm:text-[10px] sm:tracking-[0.14em]">
                     {stat.label}
                   </p>
                 </div>

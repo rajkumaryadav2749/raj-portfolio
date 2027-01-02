@@ -45,23 +45,27 @@ export function Footer() {
   return (
     <div className="no-print relative z-20">
       {/* Peeking 3D portrait + Book a Call CTA strip */}
-      <div className="studio-backdrop relative h-52 overflow-hidden sm:h-64">
+      <div className="studio-backdrop relative h-44 overflow-hidden sm:h-56 lg:h-64">
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center">
-          <div className="relative h-[430px] w-[520px] translate-y-[42%] sm:h-[500px] sm:w-[620px] sm:translate-y-[40%]">
+          <div className="relative h-[300px] w-[360px] translate-y-[44%] sm:h-[440px] sm:w-[540px] sm:translate-y-[42%] lg:h-[500px] lg:w-[620px] lg:translate-y-[40%]">
             <Image
               src="/images/hero-avatar-2.jpg"
               alt={`${portfolioData.name} peeking portrait`}
               fill
-              sizes="(max-width: 640px) 520px, 620px"
-              className="object-cover object-top mix-blend-multiply brightness-[1.03] contrast-[1.02] [mask-image:radial-gradient(ellipse_62%_75%_at_50%_40%,black_58%,transparent_98%)]"
+              sizes="(max-width: 640px) 360px, (max-width: 1024px) 540px, 620px"
+              className="object-cover object-top"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[radial-gradient(ellipse_62%_75%_at_50%_40%,transparent_54%,#f6f5f3_96%)]"
             />
           </div>
         </div>
 
-        <div className="relative mx-auto flex h-full max-w-6xl items-center justify-end px-6 sm:px-10">
+        <div className="relative z-10 mx-auto flex h-full max-w-6xl items-start justify-center px-5 pt-6 sm:items-center sm:justify-end sm:px-8 sm:pt-0 lg:px-10">
           <Link
             href="/hire"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#6370f1] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(99,112,241,0.38)] transition-all hover:-translate-y-0.5 hover:bg-[#5360e6] hover:shadow-[0_14px_34px_rgba(99,112,241,0.45)]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#6370f1] px-5 py-3 text-xs font-semibold text-white shadow-[0_10px_28px_rgba(99,112,241,0.38)] transition-all hover:-translate-y-0.5 hover:bg-[#5360e6] hover:shadow-[0_14px_34px_rgba(99,112,241,0.45)] sm:px-6 sm:py-3.5 sm:text-sm"
           >
             Book a Call
             <ArrowRight className="h-4 w-4" />
@@ -70,12 +74,12 @@ export function Footer() {
       </div>
 
       {/* 4-Column Crisp White Studio Footer */}
-      <footer className="border-t border-zinc-900/8 bg-white pb-10 pt-16 sm:pt-20">
-        <div className="mx-auto max-w-6xl px-6 sm:px-10">
-          <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+      <footer className="border-t border-zinc-900/8 bg-white pb-10 pt-14 sm:pt-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-12 lg:grid-cols-12 lg:gap-8">
             {/* Column 1: Identity & Socials */}
-            <div className="lg:col-span-4">
-              <a href="#home" className="inline-flex items-center gap-3">
+            <div className="sm:col-span-2 lg:col-span-4">
+              <Link href="/" className="inline-flex items-center gap-3">
                 <span className="relative h-9 w-9 overflow-hidden rounded-full border border-zinc-200 bg-[#f6f5f3]">
                   <Image
                     src="/images/hero-avatar-2.jpg"
@@ -88,7 +92,7 @@ export function Footer() {
                 <span className="text-base font-extrabold tracking-tight text-zinc-950">
                   {portfolioData.name}
                 </span>
-              </a>
+              </Link>
 
               <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-zinc-500">
                 {portfolioData.name} is a {portfolioData.role} building production web apps,
@@ -249,12 +253,12 @@ export function Footer() {
               &copy; {portfolioData.copyrightYear} {portfolioData.name}. All rights reserved.
             </p>
             <div className="flex items-center gap-6">
-              <a href="#home" className="transition-colors hover:text-zinc-700">
+              <Link href="/" className="transition-colors hover:text-zinc-700">
                 Privacy Policy
-              </a>
-              <a href="#home" className="transition-colors hover:text-zinc-700">
+              </Link>
+              <Link href="/" className="transition-colors hover:text-zinc-700">
                 Terms of Service
-              </a>
+              </Link>
             </div>
           </div>
         </div>

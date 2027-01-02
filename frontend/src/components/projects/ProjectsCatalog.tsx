@@ -94,7 +94,7 @@ export function ProjectsCatalog() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-[2rem] border border-zinc-900/6 bg-gradient-to-br from-white via-[#f7f7ff] to-[#f4f3ff] p-8 shadow-[0_14px_45px_rgba(99,112,241,0.06)] sm:p-12 lg:p-14"
+          className="relative overflow-hidden rounded-[1.5rem] border border-zinc-900/6 bg-gradient-to-br from-white via-[#f7f7ff] to-[#f4f3ff] p-6 shadow-[0_14px_45px_rgba(99,112,241,0.06)] sm:rounded-[2rem] sm:p-10 lg:p-14"
         >
           {/* Subtle architectural grid background */}
           <div
@@ -140,16 +140,16 @@ export function ProjectsCatalog() {
             </div>
 
             {/* Right vertical stack of 3 floating stat cards */}
-            <div className="flex flex-row flex-wrap gap-3 lg:flex-col lg:items-end">
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3 lg:flex lg:flex-col lg:items-end">
               {heroStats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="min-w-[148px] rounded-2xl border border-zinc-900/6 bg-white/90 px-5 py-3.5 text-right shadow-[0_10px_28px_rgba(15,15,20,0.05)] backdrop-blur-sm"
+                  className="rounded-2xl border border-zinc-900/6 bg-white/90 px-3 py-3 text-center shadow-[0_10px_28px_rgba(15,15,20,0.05)] backdrop-blur-sm sm:px-5 sm:py-3.5 lg:min-w-[156px] lg:text-right"
                 >
-                  <p className="text-xl font-black tracking-tight text-[#5b68f1] sm:text-2xl">
+                  <p className="text-lg font-black tracking-tight text-[#5b68f1] sm:text-2xl">
                     {stat.value}
                   </p>
-                  <p className="mt-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-zinc-500">
+                  <p className="mt-0.5 font-mono text-[8px] font-medium uppercase tracking-[0.1em] text-zinc-500 sm:text-[10px] sm:tracking-[0.14em]">
                     {stat.label}
                   </p>
                 </div>
@@ -179,7 +179,7 @@ export function ProjectsCatalog() {
         </section>
 
         {/* Category Filter Pills */}
-        <section className="mt-12 flex flex-wrap items-center gap-2.5">
+        <section className="mt-10 flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 sm:mt-12 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:pb-0">
           {FILTER_OPTIONS.map((option) => {
             const isActive = activeCategory === option.id;
             return (
@@ -188,7 +188,7 @@ export function ProjectsCatalog() {
                 type="button"
                 onClick={() => setActiveCategory(option.id)}
                 className={cn(
-                  'rounded-full border px-4 py-2 text-[11px] font-bold uppercase tracking-[0.08em] transition-all',
+                  'shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-[11px] font-bold uppercase tracking-[0.08em] transition-all',
                   isActive
                     ? 'border-[#6370f1] bg-[#6370f1] text-white shadow-[0_8px_22px_rgba(99,112,241,0.3)]'
                     : 'border-zinc-200 bg-white text-zinc-600 hover:border-[#6370f1]/50 hover:text-[#5b68f1]'
@@ -243,11 +243,11 @@ export function ProjectsCatalog() {
                     )}
 
                     {/* Badges overlay */}
-                    <div className="pointer-events-none absolute inset-x-4 top-4 flex flex-wrap items-center justify-between gap-2">
-                      <span className="rounded-full bg-zinc-950/75 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-white backdrop-blur-md">
+                    <div className="pointer-events-none absolute inset-x-3 top-3 flex flex-wrap items-center justify-between gap-1.5 sm:inset-x-4 sm:top-4 sm:gap-2">
+                      <span className="rounded-full bg-zinc-950/75 px-2.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.06em] text-white backdrop-blur-md sm:px-3 sm:py-1 sm:text-[10px] sm:tracking-[0.08em]">
                         {project.categoryLabel}
                       </span>
-                      <span className="rounded-full bg-[#6370f1] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-white shadow-[0_6px_18px_rgba(99,112,241,0.35)]">
+                      <span className="rounded-full bg-[#6370f1] px-2.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.06em] text-white shadow-[0_6px_18px_rgba(99,112,241,0.35)] sm:px-3 sm:py-1 sm:text-[10px] sm:tracking-[0.08em]">
                         {project.metricBadge}
                       </span>
                     </div>
@@ -276,19 +276,19 @@ export function ProjectsCatalog() {
                     </div>
 
                     {/* Dual Action Buttons */}
-                    <div className="mt-7 grid grid-cols-2 gap-3 pt-1">
+                    <div className="mt-7 grid grid-cols-1 gap-2.5 pt-1 min-[400px]:grid-cols-2 sm:gap-3">
                       <a
                         href={project.liveUrl ?? project.repoUrl ?? '#'}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#6370f1] px-4 py-3 text-xs font-bold text-white shadow-[0_8px_20px_rgba(99,112,241,0.28)] transition-all hover:bg-[#5360e6]"
+                        className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#6370f1] px-4 py-3 text-xs font-bold text-white shadow-[0_8px_20px_rgba(99,112,241,0.28)] transition-all hover:bg-[#5360e6]"
                       >
                         Launch Project
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                       <Link
                         href="/hire"
-                        className="inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-white px-4 py-3 text-xs font-bold text-zinc-800 transition-colors hover:border-[#6370f1]/50 hover:text-[#5b68f1]"
+                        className="inline-flex items-center justify-center whitespace-nowrap rounded-xl border border-zinc-200 bg-white px-4 py-3 text-xs font-bold text-zinc-800 transition-colors hover:border-[#6370f1]/50 hover:text-[#5b68f1]"
                       >
                         Build Similar
                       </Link>

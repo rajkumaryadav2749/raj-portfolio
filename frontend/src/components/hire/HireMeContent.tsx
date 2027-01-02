@@ -182,7 +182,7 @@ export function HireMeContent() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-[2rem] border border-amber-500/15 bg-gradient-to-br from-[#fffdf8] via-[#fff9ee] to-[#fef4e1] p-8 shadow-[0_14px_45px_rgba(245,158,11,0.07)] sm:p-12 lg:p-14"
+          className="relative overflow-hidden rounded-[1.5rem] border border-amber-500/15 bg-gradient-to-br from-[#fffdf8] via-[#fff9ee] to-[#fef4e1] p-6 shadow-[0_14px_45px_rgba(245,158,11,0.07)] sm:rounded-[2rem] sm:p-10 lg:p-14"
         >
           {/* Subtle grid */}
           <div
@@ -220,28 +220,28 @@ export function HireMeContent() {
                 high-performance interactive experiences.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-2 sm:flex sm:flex-wrap sm:gap-3">
                 <a
                   href={`mailto:${portfolioData.email}?subject=Let's%20Build%20Something%20Great`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-xs font-bold text-white shadow-[0_10px_24px_rgba(245,158,11,0.32)] transition-all hover:bg-amber-600"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-amber-500 px-5 py-3 text-xs font-bold text-white shadow-[0_10px_24px_rgba(245,158,11,0.32)] transition-all hover:bg-amber-600"
                 >
-                  <Calendar className="h-3.5 w-3.5" />
+                  <Calendar className="h-3.5 w-3.5 shrink-0" />
                   Book a Free Call
                 </a>
 
                 <Link
                   href="/resume"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#6370f1]/30 bg-white px-5 py-3 text-xs font-bold text-[#5b68f1] transition-colors hover:bg-[#6370f1]/6"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#6370f1]/30 bg-white px-5 py-3 text-xs font-bold text-[#5b68f1] transition-colors hover:bg-[#6370f1]/6"
                 >
-                  <FileText className="h-3.5 w-3.5" />
+                  <FileText className="h-3.5 w-3.5 shrink-0" />
                   View Resume
                 </Link>
 
                 <a
                   href={`mailto:${portfolioData.email}`}
-                  className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-5 py-3 text-xs font-bold text-zinc-900 transition-colors hover:border-zinc-400"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-zinc-200 bg-white px-5 py-3 text-xs font-bold text-zinc-900 transition-colors hover:border-zinc-400"
                 >
-                  <Mail className="h-3.5 w-3.5 text-zinc-500" />
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
                   Email Me
                 </a>
 
@@ -249,9 +249,9 @@ export function HireMeContent() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/25 bg-white px-5 py-3 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-50"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-emerald-500/25 bg-white px-5 py-3 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-50"
                 >
-                  <MessageCircle className="h-3.5 w-3.5" />
+                  <MessageCircle className="h-3.5 w-3.5 shrink-0" />
                   WhatsApp
                 </a>
               </div>
@@ -573,8 +573,8 @@ export function HireMeContent() {
         </section>
 
         {/* Bottom Periwinkle Gradient CTA Banner */}
-        <section className="mt-20 overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#4e5bf0] via-[#6873f3] to-[#838df6] px-8 py-16 text-center text-white shadow-[0_20px_50px_rgba(99,112,241,0.28)] sm:px-14">
-          <h2 className="text-[clamp(1.9rem,4vw,3rem)] font-black leading-tight tracking-[-0.03em]">
+        <section className="mt-16 overflow-hidden rounded-[1.5rem] bg-gradient-to-r from-[#4e5bf0] via-[#6873f3] to-[#838df6] px-6 py-12 text-center text-white shadow-[0_20px_50px_rgba(99,112,241,0.28)] sm:mt-20 sm:rounded-[2rem] sm:px-14 sm:py-16">
+          <h2 className="text-[clamp(1.75rem,4vw,3rem)] font-black leading-tight tracking-[-0.03em]">
             Ready to build something{' '}
             <span className="underline decoration-white/60 decoration-4 underline-offset-4">
               extraordinary?
@@ -585,10 +585,10 @@ export function HireMeContent() {
             a great fit.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <a
               href={`mailto:${portfolioData.email}?subject=Project%20Inquiry`}
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-xs font-bold text-[#4e5bf0] shadow-lg transition-transform hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-xs font-bold text-[#4e5bf0] shadow-lg transition-transform hover:-translate-y-0.5"
             >
               <Calendar className="h-3.5 w-3.5" />
               Book a Free Call
@@ -596,7 +596,7 @@ export function HireMeContent() {
 
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/15 px-6 py-3 text-xs font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/25"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/15 px-6 py-3 text-xs font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/25"
             >
               View My Work
             </Link>

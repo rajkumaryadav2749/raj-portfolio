@@ -17,7 +17,7 @@ export function FloatingStatusButton() {
           ? 'Backend API online — Hire Me / Contact'
           : 'Hire Me / Contact'
       }
-      className="no-print fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#6370f1]/70 bg-white/90 text-zinc-900 shadow-[0_10px_28px_rgba(99,112,241,0.22)] backdrop-blur-md transition-transform hover:scale-105"
+      className="no-print fixed bottom-4 right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#6370f1]/70 bg-white/90 text-zinc-900 shadow-[0_10px_28px_rgba(99,112,241,0.22)] backdrop-blur-md transition-transform hover:scale-105 sm:bottom-5 sm:right-5 sm:h-12 sm:w-12"
     >
       <Mail className="h-5 w-5 text-[#5b68f1]" />
       <span

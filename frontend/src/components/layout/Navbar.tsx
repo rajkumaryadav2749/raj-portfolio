@@ -71,15 +71,15 @@ export function Navbar() {
   }, [isProjectsRoute, isSkillsRoute, isResumeRoute, isHireRoute]);
 
   return (
-    <header className="no-print fixed inset-x-0 top-0 z-50 px-5 pt-4 sm:px-8 sm:pt-5">
+    <header className="no-print fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6 sm:pt-4 lg:px-8 lg:pt-5">
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex max-w-[1440px] items-center justify-between gap-4"
+        className="mx-auto flex max-w-[1440px] items-center justify-between gap-3"
       >
         {/* Left Wordmark */}
         <Link
           href="/"
-          className="text-sm font-extrabold tracking-tight text-zinc-950 transition-opacity hover:opacity-75 sm:text-base"
+          className="shrink-0 whitespace-nowrap text-sm font-extrabold tracking-tight text-zinc-950 transition-opacity hover:opacity-75 sm:text-base"
         >
           <span>{portfolioData.brandFirst}</span>
           <span className="font-normal text-zinc-800">{portfolioData.brandLast}</span>
@@ -87,7 +87,7 @@ export function Navbar() {
         </Link>
 
         {/* Center Floating Frosted Pill Nav */}
-        <div className="hidden items-center gap-1 rounded-full border border-zinc-900/8 bg-white/75 p-1.5 shadow-[0_8px_30px_rgba(15,15,20,0.06)] backdrop-blur-xl md:flex">
+        <div className="hidden items-center gap-0.5 rounded-full border border-zinc-900/8 bg-white/80 p-1.5 shadow-[0_8px_30px_rgba(15,15,20,0.06)] backdrop-blur-xl md:flex lg:gap-1">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -96,7 +96,7 @@ export function Navbar() {
                 href={item.href}
                 onClick={() => setScrollActiveId(item.id)}
                 className={cn(
-                  'relative rounded-full px-4 py-1.5 text-xs font-medium transition-colors sm:px-5 sm:text-[13px]',
+                  'relative whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-colors lg:px-5 lg:text-[13px]',
                   isActive ? 'text-[#5b68f1]' : 'text-zinc-700 hover:text-zinc-950'
                 )}
               >
@@ -121,10 +121,10 @@ export function Navbar() {
         </div>
 
         {/* Right Primary CTA */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <Link
             href="/hire"
-            className="hidden rounded-full bg-zinc-950 px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-white shadow-[0_8px_20px_rgba(0,0,0,0.14)] transition-all hover:scale-[1.02] hover:bg-zinc-800 md:inline-flex"
+            className="hidden whitespace-nowrap rounded-full bg-zinc-950 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.08em] text-white shadow-[0_8px_20px_rgba(0,0,0,0.14)] transition-all hover:scale-[1.02] hover:bg-zinc-800 md:inline-flex lg:px-5 lg:py-2.5"
           >
             Contact Me
           </Link>
